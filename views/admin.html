@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Users</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f6f9;
+      padding:30px 15px;
+    }
+    .card{
+      background:#fff;
+      max-width:700px;
+      margin:auto;
+      padding:22px;
+      border-radius:14px;
+      box-shadow:0 0 12px rgba(0,0,0,0.08);
+    }
+    h2{margin-top:0;text-align:center;}
+    #status{text-align:center;color:#444;margin-bottom:12px;}
+    ul{padding-left:18px;}
+    li{padding:6px 0;border-bottom:1px solid #eee;}
+    .btnRow{
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    a{text-decoration:none;}
+    button{
+      padding:10px 18px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btnBack{background:#3498db;color:white;}
+    .btnLogout{background:#ff4d4d;color:white;}
+    .btnBack:hover,.btnLogout:hover{opacity:0.9;}
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Registered Users</h2>
+    <p id="status">Loading users...</p>
+
+    <ul id="userList"></ul>
+
+    <div class="btnRow">
+      <a href="/dashboard.html"><button class="btnBack">Back to Dashboard</button></a>
+      <a href="/logout"><button class="btnLogout">Logout</button></a>
+    </div>
+  </div>
+
+  <script>
+    fetch("/users")
+      .then(r => r.json())
+      .then(users => {
+        const status = document.getElementById("status");
+        const ul = document.getElementById("userList");
+        ul.innerHTML = "";
+
+        if (!Array.isArray(users)) {
+          status.innerText = "Failed to load users (login again).";
+          return;
+        }
+
+        status.innerText = users.length ? ("Total users: " + users.length) : "No users found";
+
+        users.forEach(u => {
+          const li = document.createElement("li");
+          li.innerText = u.email || "(no email)";
+          ul.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.getElementById("status").innerText = "Failed to load users (login again).";
+      });
+  </script>
+
+</body>
+</html>
